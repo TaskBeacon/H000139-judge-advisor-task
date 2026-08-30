@@ -1,0 +1,29 @@
+
+ RUN  v4.0.18 E:/Taskbeacon/psyflow-web-task139
+
+ ✓ tests/unit/stim-bank.test.ts (2 tests) 7ms
+ ✓ tests/unit/task-settings.test.ts (2 tests) 11ms
+ ✓ tests/unit/block-unit.test.ts (3 tests) 18ms
+ ✓ tests/unit/stage-plugin.test.ts (6 tests) 296ms
+ ❯ ../H000139-judge-advisor-task/tests/parity.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  ../H000139-judge-advisor-task/tests/parity.test.ts [ ../H000139-judge-advisor-task/tests/parity.test.ts ]
+Error: ENOENT: no such file or directory, open 'E:\Taskbeacon\H000139-judge-advisor-task\references\validation\python_schedule.json'
+ ❯ ../H000139-judge-advisor-task/tests/parity.test.ts:13:68
+     11| const create=(sid=139)=>{const settings=TaskSettings.from_dict(cfg.tas…
+     12| const settings=create(),bank=new StimBank(cfg.stim_config);
+     13| const schedules:{subject_id:number;plans:string[]}[]=JSON.parse(fs.rea…
+       |                                                                    ^
+     14| 
+     15| function store(recorder:ExecutionRecorder,trial:CompiledTrial,phase:st…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  13 passed (13)
+   Start at  07:01:43
+   Duration  2.85s (transform 1.14s, setup 0ms, import 1.45s, tests 332ms, environment 7.70s)
+

@@ -1,0 +1,25 @@
+{
+  "extends": "../../../psyflow-web-task139/tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": "../../../psyflow-web-task139",
+    "paths": {
+      "psyflow-web": [
+        "./src/index.ts"
+      ],
+      "psyflow-web/*": [
+        "./src/*"
+      ]
+    },
+    "typeRoots": [
+      "../../../psyflow-web-task139/node_modules/@types"
+    ]
+  },
+  "include": [
+    "../../main.ts",
+    "../../src/**/*.ts",
+    "../../tests/**/*.ts",
+    "../../../psyflow-web-task139/src/index.ts",
+    "../../../psyflow-web-task139/node_modules/vitest/globals.d.ts"
+  ],
+  "exclude": []
+}

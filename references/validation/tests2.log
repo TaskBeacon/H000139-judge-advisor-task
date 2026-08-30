@@ -1,0 +1,14 @@
+
+ RUN  v4.0.18 E:/Taskbeacon/psyflow-web-task139
+
+ ✓ tests/unit/stim-bank.test.ts (2 tests) 6ms
+ ✓ tests/unit/task-settings.test.ts (2 tests) 9ms
+ ✓ tests/unit/block-unit.test.ts (3 tests) 15ms
+ ✓ tests/unit/stage-plugin.test.ts (6 tests) 244ms
+ ✓ ../H000139-judge-advisor-task/tests/parity.test.ts (7 tests) 413ms
+
+ Test Files  5 passed (5)
+      Tests  20 passed (20)
+   Start at  07:02:09
+   Duration  2.70s (transform 825ms, setup 0ms, import 1.64s, tests 687ms, environment 6.54s)
+

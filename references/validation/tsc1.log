@@ -1,0 +1,4 @@
+../H000139-judge-advisor-task/tests/parity.test.ts(95,43): error TS2339: Property 'text' does not exist on type 'StimSpec'.
+  Property 'text' does not exist on type 'CircleStimSpec'.
+../H000139-judge-advisor-task/tests/parity.test.ts(95,94): error TS2339: Property 'text' does not exist on type 'StimSpec'.
+  Property 'text' does not exist on type 'CircleStimSpec'.

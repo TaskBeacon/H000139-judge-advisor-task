@@ -1,0 +1,65 @@
+{
+  "status": "pass",
+  "checks": 7560,
+  "subject_id": 139,
+  "synthetic_operator_session": true,
+  "runtime": "91d0537eb874933cb504fe675203c83b598c1514",
+  "reduced_rows": 12,
+  "raw_rows": 59,
+  "last_initial_end_monotonic_s": 131.94060000014306,
+  "first_advice_onset_monotonic_s": 145.95540000009538,
+  "initial_status_counts": {
+    "valid": 10,
+    "invalid_format": 1,
+    "timeout": 1
+  },
+  "final_status_counts": {
+    "valid": 8,
+    "not_presented": 2,
+    "timeout": 1,
+    "invalid_format": 1
+  },
+  "weights": [
+    0,
+    null,
+    null,
+    2,
+    -1,
+    null,
+    null,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "natural_timeout_seconds": {
+    "initial": 45.00109999990463,
+    "final": 45.002
+  },
+  "files": [
+    {
+      "name": "H000139-judge-advisor-task_raw.jsonl",
+      "bytes": 81888,
+      "sha256": "6ce708d1ac8921e9176a87b57a244b08334f0ed5abdf2cb5771c27d03042a541",
+      "original_download_compared": true
+    },
+    {
+      "name": "H000139-judge-advisor-task_reduced.csv",
+      "bytes": 30012,
+      "sha256": "c27dfc229902087bf6390b988a8e3a2e6b23eb3607e68c43e5e51502c89923aa",
+      "original_download_compared": true
+    },
+    {
+      "name": "H000139-judge-advisor-task_reduced.json",
+      "bytes": 142535,
+      "sha256": "d03c6e509afce406b2e57097a5e3827ae85f6cb2ca1013ebd8baafe32df1aac4",
+      "original_download_compared": true
+    }
+  ],
+  "limitations": [
+    "Synthetic operator inputs are not participant observations.",
+    "Shared post-session operator export panel displays analysis fields including truth; task stages never display truth.",
+    "Browser close/crash recovery and physical keyboard/display timing are not established."
+  ]
+}

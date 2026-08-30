@@ -1,0 +1,178 @@
+[
+  {
+    "pass": "initial",
+    "question": "雅典举办第一届现代奥林匹克运动会是哪一年？",
+    "text": "0",
+    "submit": true
+  },
+  {
+    "pass": "initial",
+    "question": "伦琴发现X射线是哪一年？",
+    "text": "invalid",
+    "submit": true
+  },
+  {
+    "pass": "initial",
+    "question": "加加林首次进入太空并绕地球飞行是哪一年？",
+    "text": "1888",
+    "submit": false,
+    "note": "Natural production45s timeout; draft only."
+  },
+  {
+    "pass": "initial",
+    "ordinal": 4,
+    "question": "伯纳斯-李在欧洲核子研究中心提出万维网最初方案是哪一年？",
+    "text": "-10",
+    "submit": true
+  },
+  {
+    "pass": "initial",
+    "ordinal": 5,
+    "question": "巴拿马运河正式通航是哪一年？",
+    "text": "1900",
+    "submit": true
+  },
+  {
+    "pass": "initial",
+    "ordinal": 6,
+    "question": "第一届诺贝尔奖颁发是哪一年？",
+    "text": "1901",
+    "submit": true
+  },
+  {
+    "pass": "initial",
+    "ordinal": 7,
+    "question": "苏联发射第一颗人造地球卫星斯普特尼克1号是哪一年？",
+    "text": "1902",
+    "submit": true
+  },
+  {
+    "pass": "initial",
+    "ordinal": 8,
+    "question": "莱特兄弟首次成功进行有动力、可控的飞机飞行是哪一年？",
+    "text": "1903",
+    "submit": true
+  },
+  {
+    "pass": "initial",
+    "ordinal": 9,
+    "question": "弗莱明首次发现青霉素的抗菌作用是哪一年？",
+    "text": "1904",
+    "submit": true
+  },
+  {
+    "pass": "initial",
+    "ordinal": 10,
+    "question": "贝尔获得美国第174465号电话相关专利是哪一年？",
+    "text": "1905",
+    "submit": true
+  },
+  {
+    "pass": "initial",
+    "ordinal": 11,
+    "question": "阿波罗11号首次实现人类登月是哪一年？",
+    "text": "1906",
+    "submit": true
+  },
+  {
+    "pass": "initial",
+    "ordinal": 12,
+    "question": "埃菲尔铁塔竣工并举行落成仪式是哪一年？",
+    "text": "1907",
+    "submit": true
+  },
+  {
+    "pass": "final",
+    "question": "雅典举办第一届现代奥林匹克运动会是哪一年？",
+    "initial": 0,
+    "advice": -70,
+    "text": "0",
+    "submit": true,
+    "case": "unchanged"
+  },
+  {
+    "pass": "final",
+    "question": "伯纳斯-李在欧洲核子研究中心提出万维网最初方案是哪一年？",
+    "initial": -10,
+    "advice": 60,
+    "text": "130",
+    "submit": true,
+    "case": "weight2 overshoot"
+  },
+  {
+    "pass": "final",
+    "question": "巴拿马运河正式通航是哪一年？",
+    "initial": 1900,
+    "advice": 1920,
+    "text": "1880",
+    "submit": true,
+    "case": "weight-1 away"
+  },
+  {
+    "pass": "final",
+    "question": "第一届诺贝尔奖颁发是哪一年？",
+    "text": "1901",
+    "submit": false,
+    "note": "Natural production45s timeout draft"
+  },
+  {
+    "pass": "final",
+    "ordinal": 7,
+    "question": "苏联发射第一颗人造地球卫星斯普特尼克1号是哪一年？",
+    "initial": 1902,
+    "advice": 1859,
+    "text": "bad",
+    "submit": true,
+    "case": "invalid"
+  },
+  {
+    "pass": "final",
+    "ordinal": 8,
+    "question": "莱特兄弟首次成功进行有动力、可控的飞机飞行是哪一年？",
+    "initial": 1903,
+    "advice": 1888,
+    "text": "1888",
+    "submit": true,
+    "case": "full adoption"
+  },
+  {
+    "pass": "final",
+    "ordinal": 9,
+    "question": "弗莱明首次发现青霉素的抗菌作用是哪一年？",
+    "initial": 1904,
+    "advice": 1834,
+    "text": "1834",
+    "submit": true,
+    "case": "full adoption"
+  },
+  {
+    "pass": "final",
+    "ordinal": 10,
+    "question": "贝尔获得美国第174465号电话相关专利是哪一年？",
+    "initial": 1905,
+    "advice": 1833,
+    "text": "1833",
+    "submit": true,
+    "case": "full adoption"
+  },
+  {
+    "pass": "final",
+    "ordinal": 11,
+    "question": "阿波罗11号首次实现人类登月是哪一年？",
+    "initial": 1906,
+    "advice": 1924,
+    "text": "1924",
+    "submit": true,
+    "case": "full adoption"
+  },
+  {
+    "pass": "final",
+    "ordinal": 12,
+    "question": "埃菲尔铁塔竣工并举行落成仪式是哪一年？",
+    "initial": 1907,
+    "advice": 1862,
+    "text": "1862",
+    "submit": true,
+    "case": "full adoption"
+  }
+]

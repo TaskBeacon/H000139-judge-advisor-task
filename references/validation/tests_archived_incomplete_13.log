@@ -1,0 +1,13 @@
+
+ RUN  v4.0.18 E:/Taskbeacon/psyflow-web-task139
+
+ ✓ tests/unit/stim-bank.test.ts (2 tests) 8ms
+ ✓ tests/unit/task-settings.test.ts (2 tests) 12ms
+ ✓ tests/unit/block-unit.test.ts (3 tests) 18ms
+ ✓ tests/unit/stage-plugin.test.ts (6 tests) 290ms
+
+ Test Files  4 passed (4)
+      Tests  13 passed (13)
+   Start at  07:07:36
+   Duration  2.97s (transform 664ms, setup 0ms, import 1.35s, tests 328ms, environment 7.14s)
+
