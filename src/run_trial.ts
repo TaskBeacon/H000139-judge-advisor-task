@@ -8,7 +8,9 @@ export function run_trial(trial:TrialBuilder,condition:string,{settings,stimBank
   const available=(snapshot:TrialSnapshot)=>adviceFor(snapshot).advice_value!==null;
   if(passName==='initial'){
     Object.entries({block_idx:0,item_id:plan.itemId,assigned_condition:plan.cell,distance:plan.distance,requested_direction:plan.direction,
-      requested_offset:plan.offset,truth:item.truth,material_version:settings.material_version,advice_provenance:settings.advice_provenance,synthetic_fixture:false})
+      subject_id:Number(settings.subject_id),schedule_seed:settings.block_seed[0],
+      run_mode:settings.preview_mode==='demo'?'demo':'human',synthetic_fixture:settings.preview_mode==='demo',
+      requested_offset:plan.offset,truth:item.truth,material_version:settings.material_version,advice_provenance:settings.advice_provenance})
       .forEach(([key,value])=>trial.setTrialState(key,value));
   }else{
     const unavailable=trial.unit('unavailable').when(snapshot=>!available(snapshot)).addStim(stimBank.get_and_format('question',{question:item.question}),stimBank.get('unavailable'));

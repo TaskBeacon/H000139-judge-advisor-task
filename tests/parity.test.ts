@@ -33,7 +33,29 @@ describe('T/H139 paired JAS semantics',()=>{
   it('preserves config bytes and actual Python plans for multiple seeds',()=>{
     expect(configText).toBe(fs.readFileSync(`${source}/config/config.yaml`,'utf8'));
     for(const test of schedules){const s=create(test.subject_id);expect(makePlans(12,s.conditions,s.item_ids as string[],s.distance_offsets as Offsets,Number(s.overall_seed)+test.subject_id)).toEqual(test.plans);
-      expect(buildTrials(s,bank).filter(t=>!t.exclude_from_reduced).map(t=>t.condition)).toEqual(test.plans);}
+      const trials=buildTrials(s,bank);
+      expect(trials.filter(t=>!t.exclude_from_reduced).map(t=>t.condition)).toEqual(test.plans);
+      expect(s.block_seed).toEqual([139031+test.subject_id]);
+      expect(trials[1].trial_state).toMatchObject({subject_id:test.subject_id,schedule_seed:139031+test.subject_id,run_mode:'human',synthetic_fixture:false});}
+  });
+  it('identifies demo pairs even when the same ID is valid in production',()=>{
+    const s=create(999);
+    s.preview_mode='demo';
+    const trials=buildTrials(s,bank),recorder=new ExecutionRecorder();
+    const first=trials[1],second=trials[14];
+    recorder.ensureTrial(first);recorder.ensureTrial(second);
+    store(recorder,first,'initial',{response_text:'1900',response:'enter',rt:.2});recorder.finalizeTrial(first);
+    store(recorder,second,'final',{response_text:'1910',response:'enter',rt:.3});
+    expect(recorder.finalizeTrial(second)).toMatchObject({subject_id:999,schedule_seed:140030,run_mode:'demo',synthetic_fixture:true});
+  });
+  it('rejects duplicate or missing cells and invalid offset sets before sampling',()=>{
+    const s=create(),items=s.item_ids as string[],offsets=s.distance_offsets as Offsets;
+    for(const cells of [[],s.conditions.slice(0,5),[...s.conditions.slice(0,5),s.conditions[0]]])
+      expect(()=>makePlans(12,cells,items,offsets,139170)).toThrow(/six/);
+    for(const near of [[],[0],[-15],[15.5]])
+      expect(()=>makePlans(12,s.conditions,items,{...offsets,near},139170)).toThrow(/offsets/);
+    s.passes=1;
+    expect(()=>buildTrials(s,bank)).toThrow(/two passes/);
   });
   it('has every initial segment before transition and every revision, sharing exactly twelve IDs',()=>{
     const trials=buildTrials(settings,bank);expect(trials).toHaveLength(27);

@@ -8,8 +8,10 @@ export function buildTrials(settings:Settings,stimBank:StimBank):CompiledTrial[]
     const trial=new TrialBuilder({trial_id:id,block_id:id,trial_index:-1,condition:id}).excludeFromReduced();
     trial.unit(id).addStim(stimBank.get(id)).waitAndContinue({keys:[String(settings.continue_key)]});trials.push(trial.build());
   };
+  if (settings.total_blocks !== 1 || settings.passes !== 2 || settings.condition_weights != null)
+    throw new Error('Use one unweighted block replayed in two passes');
+  settings.block_seed=[Number(settings.overall_seed)+validateSubjectId(settings.subject_id)];
   const block=new BlockUnit({block_id:'jas',block_idx:0,settings,n_trials:Number(settings.total_trials)});
-  block.seed=Number(settings.overall_seed)+validateSubjectId(settings.subject_id);
   block.generate_conditions({func:makePlans,args:[settings.item_ids as string[],settings.distance_offsets as Offsets]});
   settings.assigned_plans=[...block.conditions];
   const pairs=block.conditions.map((condition,index)=>({trial_id:next_trial_id(),block_id:'jas',trial_index:index,condition}));

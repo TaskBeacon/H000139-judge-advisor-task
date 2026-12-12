@@ -1,6 +1,6 @@
 # Judge–Advisor System — browser companion
 
-Canonical: [T000139](https://github.com/TaskBeacon/T000139-judge-advisor-task). Open the shared [runner](https://taskbeacon.github.io/psyflow-web/?task=H000139-judge-advisor-task). Version 0.1.0; Chinese, SimHei; behavioral task; updated 2026-08-31.
+Canonical [T000139](https://github.com/TaskBeacon/T000139-judge-advisor-task). Open the shared [runner](https://taskbeacon.github.io/psyflow-web/?task=H000139-judge-advisor-task). Version 0.1.0, Chinese, SimHei, behavioral task. Updated 2026-12-12.
 
 ## 1. Task Overview
 
@@ -13,6 +13,8 @@ This source-only browser port preserves the canonical two-pass adaptation with o
 All twelve initial estimates are collected first, with a maximum of 45 seconds per question. A transition screen precedes the revision pass. Each available item shows advice for 3 seconds, followed by a blank final-response field with a 45-second deadline; the initial estimate and advice remain visible. Neutral recording notices last 0.3 seconds. A missing or invalid initial estimate, or advice outside the numeric domain, produces a 1-second notice without advice or final capture. Task stages display no truth, correctness, rewards or numeric defaults. The shared operator export panel after task completion displays analysis fields, including truth, and should be treated as an operator interface rather than participant feedback.
 
 ## 3. Configuration Summary
+
+Each paired row includes `subject_id`, `schedule_seed` (139031 plus the anonymous participant code) and `run_mode`. The shared runner's demo option sets `run_mode` to `demo` and `synthetic_fixture` to true. Normal registration sets `run_mode` to `human`. The mode identifies the launch path only. Exclude demos and operator tests from participant analyses.
 
 `config/config.yaml` is byte-identical to T. One logical block contains twelve paired items visited in two passes. Near, intermediate and far distances are balanced with directions toward and away from truth. The offset sets are 15/18/20, 40/43/45 and 70/72/75 years. Subject IDs 101–999 determine reproducible assignments. Input uses signed integers in the common domain ±1,000,000,000; zero and negative values remain valid, with a separate year-plausibility flag.
 

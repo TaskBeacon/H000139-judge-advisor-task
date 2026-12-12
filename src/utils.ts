@@ -10,7 +10,16 @@ export function validateSubjectId(value:unknown):number {
 }
 
 export function makePlans(nTrials:number,labels:string[],itemIds:string[],offsets:Offsets,seed:number):string[]{
-  if(nTrials!==itemIds.length||nTrials%labels.length)throw new Error('Item count must equal n_trials and balance all six cells');
+  const distances=['near','intermediate','far'];
+  const expected=distances.flatMap(level=>[level+'_toward',level+'_away']);
+  if(labels.length!==expected.length||!expected.every(cell=>labels.includes(cell)))
+    throw new Error('Each of the six distance and direction cells must occur once');
+  for(const level of distances){
+    const values=offsets[level];
+    if(!Array.isArray(values)||!values.length||!values.every(value=>Number.isSafeInteger(value)&&value>0))
+      throw new Error(level+' offsets must be positive integer years');
+  }
+  if(nTrials<=0||nTrials!==itemIds.length||nTrials%labels.length)throw new Error('Item count must equal n_trials and balance all six cells');
   if(new Set(itemIds).size!==itemIds.length)throw new Error('Items cannot repeat within a participant');
   const rng=new PythonRandom(seed),items=rng.shuffle([...itemIds]);
   const cells=rng.shuffle(Array.from({length:nTrials/labels.length},()=>labels).flat());
